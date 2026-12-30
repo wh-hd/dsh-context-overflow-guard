@@ -82,6 +82,10 @@ bundle 会在 profile 范围插入：
 - `compaction/summary-error` 的兜底只能裁剪超长工具结果；若裁剪后摘要请求仍放不下，插件交还 DSH，保留原始错误。
 - 仅使用公开扩展点：`agent/request-finish`、`compaction/summary-error`、`session/event`、`agent/status`、`agentPresets.serviceFor`、`ctx.compaction`、`ctx.toolResultPruner`。不导入 DSH 内部模块，运行时零依赖。
 
+## 验证
+
+自动化检查，以及在真实 DSH 0.4.0-rc.1 宿主中通过 mock 上游触发该 400 文案、完成压缩并重试成功的端到端记录，见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+
 ## 开发
 
 ```sh

@@ -82,6 +82,10 @@ The default matchers cover the observed wording (`The input is longer than the m
 - `compaction/summary-error` recovery can only shorten oversized tool results through the mounted pruner; if a summary request still cannot fit after pruning, the guard returns to DSH and the original failure is preserved.
 - Only the public DSH extension points are used: `agent/request-finish`, `compaction/summary-error`, `session/event`, `agent/status`, `agentPresets.serviceFor`, `ctx.compaction`, and `ctx.toolResultPruner`. No DSH internals are imported and the plugin has no runtime dependencies.
 
+## Verification
+
+Automated checks and a real DSH 0.4.0-rc.1 end-to-end run are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md). The end-to-end run triggered the exact overflow wording through a mock upstream and observed compaction plus a successful retry.
+
 ## Development
 
 ```sh
