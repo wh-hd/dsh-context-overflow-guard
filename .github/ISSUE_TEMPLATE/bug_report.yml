@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a guard that did not recover, recovered incorrectly, or failed to activate
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact API keys, tokens, and private conversation content before posting logs.
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+      placeholder: "0.4.0-rc.1"
+    validations:
+      required: true
+  - type: input
+    id: guard-version
+    attributes:
+      label: dsh-context-overflow-guard version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS / profile / preset
+      placeholder: "Windows 11, desktop profile, ptc preset"
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Provider / model
+      placeholder: "opencode-go / deepseek-v4.1-flash"
+  - type: textarea
+    id: error
+    attributes:
+      label: Exact provider failure message
+      description: Include the status and the full error wording; trace IDs may be redacted.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What happened instead?
+      description: Did compaction run? Did the request retry? Any context-overflow-guard logs?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I redacted secrets and personal data.
+          required: true

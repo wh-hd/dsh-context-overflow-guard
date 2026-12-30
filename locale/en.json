@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Context overflow guard",
+    "description": "Recovers when a model route rejects an oversized request with context-length wording that DSH does not classify as an overflow. The guard triggers the normal history compaction and retries the request, so a long session does not loop on the same 400 error. It sends no extra model calls beyond DSH's own compaction and stores no configuration or data outside DSH. Without a mounted compaction service it does nothing."
+  }
+}

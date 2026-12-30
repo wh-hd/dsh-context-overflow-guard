@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a provider wording, option, or compatibility improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What wording or scenario is not covered? Include a redacted example if it is an error message.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: New pattern, option, or compatibility change. Keep the guard narrow and bounded by default.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: The proposed matcher cannot trigger on a generic 400 without a context-bound phrase.
+          required: true

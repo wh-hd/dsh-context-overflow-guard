@@ -1,0 +1,10 @@
+# dsh-context-overflow-guard bundle layer.
+#
+# Inserts one Host plugin at profile scope. It observes model request
+# failures and DSH compaction summary failures; it does not own a service,
+# a tool, or any client UI. Configure it through the row below (the full
+# option list and defaults are in README.md).
+- insert:
+    - id: context-overflow-guard
+      name: dsh-context-overflow-guard
+      config: {}

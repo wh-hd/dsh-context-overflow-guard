@@ -1,0 +1,60 @@
+{
+  "name": "dsh-context-overflow-guard",
+  "version": "1.0.0",
+  "description": "Context-overflow recovery for DeepSeek Harness when a provider's overflow message is not recognized by the built-in classifier.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "MAINTENANCE.md",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node tools/check-package.mjs",
+    "verify": "node --test && node tools/check-package.mjs",
+    "prepack": "node tools/check-package.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "context-overflow",
+    "compaction",
+    "recovery"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wh-hd/dsh-context-overflow-guard.git"
+  },
+  "homepage": "https://github.com/wh-hd/dsh-context-overflow-guard#readme",
+  "bugs": {
+    "url": "https://github.com/wh-hd/dsh-context-overflow-guard/issues"
+  }
+}

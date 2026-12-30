@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: DSH upstream feedback
+    url: https://github.com/deepseek-ai/deepseek-harness/discussions
+    about: Report the underlying classifier gap to DeepSeek Harness.
+  - name: Security report
+    url: https://github.com/wh-hd/dsh-context-overflow-guard/security/advisories/new
+    about: Report vulnerabilities privately.
