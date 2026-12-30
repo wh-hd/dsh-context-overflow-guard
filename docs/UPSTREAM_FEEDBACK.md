@@ -21,6 +21,12 @@ DSH 0.4.0-rc.1 classifies this as `INVALID_REQUEST`. It is not recognized as a c
 
 Because `dsh-compaction-basic` triggers overflow recovery only for `CONTEXT_WINDOW_EXCEEDED`, the request is not compacted or retried; pressing **Continue** resends the same oversized prompt and loops on the 400.
 
+## Related reports
+
+- [#14231](https://github.com/deepseek-ai/deepseek-harness/discussions/14231) — `Input too long: model limit N tokens, requested M tokens` is misclassified as `INVALID_REQUEST`. Same recovery gap, different wording.
+- [#9434](https://github.com/deepseek-ai/deepseek-harness/discussions/9434) — OpenCode Go `deepseek-v4.1-flash` has a 2^20 (1,048,576) window and its output reservation can trigger 400s. This report is about the provider's input-too-long wording, not the output-reserve behaviour.
+- [#16388](https://github.com/deepseek-ai/deepseek-harness/discussions/16388) — context-overflow recovery can resend the same oversized prefix; relevant to the paused-compaction path below.
+
 ## Environment
 
 - DSH Desktop 0.4.0-rc.1 (Windows 11, Node 24.22.3)
@@ -31,8 +37,8 @@ Because `dsh-compaction-basic` triggers overflow recovery only for `CONTEXT_WIND
 ## Reproduction (what we observed)
 
 1. A long session grows toward the window. At turn 26 the automatic pressure compaction starts at about `902,164` usage-anchored tokens. The first three attempts all fail because the route's upstream connection times out (10 s connect timeout). DSH's `maxPressureFailures` default is 3, so step-boundary compaction pauses for that route.
-2. The session continues for several turns. The last successful request (turn 30, step 47) reports `inputTokens 5,218 + cacheReadTokens 1,038,336 = 1,043,554` prompt tokens (plus `outputTokens 661`; `totalTokens 1,044,215`).
-3. The next step adds a tool result and the next request gets the 400 above. There are 10 such failures (the initial one plus nine **Continue** clicks) with no `compaction/*` event in between.
+2. The session continues for several turns. The last successful request (turn 30, step 47) reports `inputTokens 5,218 + cacheReadTokens 1,038,336 = 1,043,554` prompt tokens (plus `outputTokens 661`; `totalTokens 1,044,215`). This is consistent with the 2^20 (1,048,576) window reported in #9434, not the configured 1,000,000.
+3. The next step adds a tool result and the next request crosses the provider's input limit, returning the 400 above. There are 10 such failures (the initial one plus nine **Continue** clicks) with no `compaction/*` event in between.
 
 We reproduced the classifier result directly against the installed 0.4.0-rc.1 bundles:
 
@@ -90,7 +96,5 @@ While DSH's classifier does not cover this wording, the companion plugin [dsh-co
 
 ## Posting status
 
-- [ ] Posted to GitHub Discussions
+- [x] Posted to GitHub Discussions: https://github.com/deepseek-ai/deepseek-harness/discussions/16997 (2026-12-30)
 - [ ] Maintainer response / linked fix
-
-Pending posting from this machine: GitHub authentication was not available at packaging time. Once posted, add the discussion URL here.

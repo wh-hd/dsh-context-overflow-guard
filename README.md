@@ -95,7 +95,7 @@ Requires Node.js 22.13 or newer. The test suite exercises matching, configuratio
 
 ## Upstream feedback
 
-The underlying DSH classification gap is documented, with a minimal core fix and test cases, in [docs/UPSTREAM_FEEDBACK.md](docs/UPSTREAM_FEEDBACK.md). Once DSH recognizes this wording natively, the guard can be removed; its fallback is designed to stay dormant after that fix.
+The gap was reported to DeepSeek Harness: [discussion #16997](https://github.com/deepseek-ai/deepseek-harness/discussions/16997). The report, minimal core fix, and test cases are recorded in [docs/UPSTREAM_FEEDBACK.md](docs/UPSTREAM_FEEDBACK.md). Once DSH recognizes this wording natively, the guard can be removed; its fallback is designed to stay dormant after that fix.
 
 ## Security
 

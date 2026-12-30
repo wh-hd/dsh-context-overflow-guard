@@ -95,7 +95,7 @@ npm pack --dry-run    # 查看发布文件
 
 ## 上游反馈
 
-DSH 核心的分类缺口、最小修复方案与测试用例见 [docs/UPSTREAM_FEEDBACK.md](docs/UPSTREAM_FEEDBACK.md)。一旦 DSH 原生识别该文案，本插件即可移除；其兜底逻辑届时会自动保持静默。
+该问题已反馈到 DeepSeek Harness：[discussion #16997](https://github.com/deepseek-ai/deepseek-harness/discussions/16997)。完整报告、最小修复方案与测试用例见 [docs/UPSTREAM_FEEDBACK.md](docs/UPSTREAM_FEEDBACK.md)。一旦 DSH 原生识别该文案，本插件即可移除；其兜底逻辑届时会自动保持静默。
 
 ## 安全
 
